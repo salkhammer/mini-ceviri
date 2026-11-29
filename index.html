@@ -140,7 +140,7 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
   var hosts = ["translate.googleapis.com", "clients5.google.com"];
   var preferred = 0, cache = new Map();
   function fetchOne(host, text, s, t) {
-    var url = "https://" + host + "/translate_a/single?client=gtx&sl=" + s + "&tl=" + t + "&hl=en&dt=t&dt=bd&q=" + encodeURIComponent(text);
+    var url = "https://" + host + "/translate_a/single?client=gtx&sl=" + s + "&tl=" + t + "&dt=t&dt=bd&q=" + encodeURIComponent(text);
     var ctl = new AbortController();
     var timer = setTimeout(function () { ctl.abort(); }, 8000);
     return fetch(url, { signal: ctl.signal, credentials: "omit", referrerPolicy: "no-referrer" }).then(function (r) {
@@ -150,6 +150,26 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
       return r.json();
     }, function (e) { clearTimeout(timer); throw e; });
   }
+  // Yedek hizmet: MyMemory (ücretsiz, hesap gerekmez). Google'a ulaşılamazsa kullanılır.
+  // Cevabı Google'ın biçimine çevirir: [[[çeviri]], null, null]
+  var lastErr = "";
+  function fetchBackup(text, s, t) {
+    var src = s === "auto" ? (guessLang(text) || "tr") : s;
+    var url = "https://api.mymemory.translated.net/get?langpair=" + src + "%7C" + t + "&q=" + encodeURIComponent(text);
+    var ctl = new AbortController();
+    var timer = setTimeout(function () { ctl.abort(); }, 10000);
+    return fetch(url, { signal: ctl.signal, credentials: "omit", referrerPolicy: "no-referrer" }).then(function (r) {
+      clearTimeout(timer);
+      if (!r.ok) throw new Error("yedek http " + r.status);
+      return r.json();
+    }, function (e) { clearTimeout(timer); throw e; }).then(function (d) {
+      var tx = d && d.responseData && d.responseData.translatedText;
+      if (!tx || (d.responseStatus && +d.responseStatus !== 200)) throw new Error("yedek: " + ((d && d.responseDetails) || "cevap yok"));
+      tx = new DOMParser().parseFromString(tx, "text/html").documentElement.textContent;   // &#39; gibi kodları çöz (sadece metin alınır, çalıştırılmaz)
+      return [[[tx]], null, null, "yedek"];
+    });
+  }
+
   function fetchTr(text, s, t) {
     var key = s + "|" + t + "|" + text;
     if (cache.has(key)) return Promise.resolve(cache.get(key));
@@ -159,9 +179,12 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
       return fetchOne(hosts[idx], text, s, t).then(function (j) {
         preferred = idx; cache.set(key, j); return j;
       }, function (e) {
-        if (e && e.blocked) throw e;
-        if (n + 1 < 3) return attempt(n + 1);
-        throw e;
+        lastErr = "Google: " + ((e && e.message) || e);
+        if (!(e && e.blocked) && n + 1 < 2) return attempt(n + 1);
+        return fetchBackup(text, s, t).then(function (j) { cache.set(key, j); return j; }, function (e2) {
+          lastErr += " / " + ((e2 && e2.message) || e2);
+          throw e2;
+        });
       });
     }
     return attempt(0);
@@ -225,12 +248,17 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
     showMsg("Çevriliyor...");
     Promise.all([resolve(text, m), waitList()]).then(function (all) {
       var r = all[0];
-      if (id === reqId) showResult(text, r.j, r.s, r.t, m === 0);
+      if (id !== reqId) return;
+      try { showResult(text, r.j, r.s, r.t, m === 0); }
+      catch (err) { showMsg("Sayfa hatası: " + ((err && err.message) || err), true); }
     }, function (e) {
       if (id !== reqId) return;
       showMsg(e && e.blocked
         ? "Google çok fazla istek geldiği için geçici olarak engelledi. Biraz sonra tekrar deneyin."
-        : "Çeviri alınamadı. İnternet bağlantınızı kontrol edip Çevir'e tekrar basın.", true);
+        : "Çeviri alınamadı. Çevir'e tekrar basın.", true);
+      var d = document.createElement("div"); d.className = "src"; d.style.fontSize = ".75rem";
+      d.textContent = "Ayrıntı: " + (lastErr || ((e && e.message) || String(e)));
+      out.appendChild(d);
     }).then(function () {
       if (id === reqId) { go.disabled = false; go.textContent = "Çevir"; }
     });
@@ -259,7 +287,9 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
     out.textContent = "";
     var dir = document.createElement("div"); dir.className = "dir";
     var ds = document.createElement("span"); ds.textContent = (NAMES[s] || s) + " → " + (NAMES[t] || t);
-    dir.appendChild(ds); out.appendChild(dir);
+    dir.appendChild(ds);
+    if (j[3] === "yedek") { var tg = document.createElement("span"); tg.className = "tag"; tg.textContent = "Yedek hizmet"; dir.appendChild(tg); }
+    out.appendChild(dir);
 
     var md = document.createElement("div"); md.className = "main"; render(md, main); out.appendChild(md);
 
