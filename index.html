@@ -137,7 +137,7 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
   }
 
   // Google'ın (resmi olmayan) çeviri adresi; bağlantı kararsız olabilir diye yedek adres
-  var hosts = ["translate.googleapis.com", "clients5.google.com"];
+  var hosts = ["translate.googleapis.com", "clients5.google.com", "clients1.google.com"];
   var preferred = 0, cache = new Map();
   function fetchOne(host, text, s, t) {
     var url = "https://" + host + "/translate_a/single?client=gtx&sl=" + s + "&tl=" + t + "&dt=t&dt=bd&q=" + encodeURIComponent(text);
@@ -178,11 +178,11 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
   }
 
   // 1. yedek: Lingva (Google çevirisini aracı sunucu üzerinden getirir; sözlük anlamları da var)
-  var lingvaHosts = ["lingva.ml", "lingva.lunar.icu"];
+  var lingvaHosts = ["lingva.lunar.icu", "lingva.garudalinux.org", "translate.plausibility.cloud", "lingva.ml"];
   function fetchLingva(host, text, s, t) {
     var url = "https://" + host + "/api/v1/" + s + "/" + t + "/" + encodeURIComponent(text);
     var ctl = new AbortController();
-    var timer = setTimeout(function () { ctl.abort(); }, 9000);
+    var timer = setTimeout(function () { ctl.abort(); }, 6000);
     return fetch(url, { signal: ctl.signal, credentials: "omit", referrerPolicy: "no-referrer" }).then(function (r) {
       clearTimeout(timer);
       if (!r.ok) throw new Error("lingva http " + r.status);
@@ -216,7 +216,7 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
         preferred = idx; cache.set(key, j); return j;
       }, function (e) {
         lastErr = "Google: " + ((e && e.message) || e);
-        if (!(e && e.blocked) && n + 1 < 2) return attempt(n + 1);
+        if (!(e && e.blocked) && n + 1 < hosts.length) return attempt(n + 1);
         return tryLingva(text, s, t).catch(function () { return fetchBackup(text, s, t); })
           .then(function (j) { cache.set(key, j); return j; }, function (e2) {
             lastErr += " / " + ((e2 && e2.message) || e2);
@@ -252,7 +252,13 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
       var det = a && a[2];
       if (det === "de" || (det !== "tr" && sameText(mainText(a), text)))
         return fetchTr(text, "de", "tr").then(function (j) { return { j: j, s: "de", t: "tr" }; });
-      return { j: a, s: "tr", t: "de" };
+      if (det === "tr" || (a && a[3] === "yedek" && !det)) return { j: a, s: "tr", t: "de" };
+      // Google başka bir dil sandı ("göz" → Azerice, "die Wimper" çıkıyordu): açıkça Türkçe olarak tekrar sor
+      return fetchTr(text, "tr", "de").then(function (b) {
+        if (sameText(mainText(b), text))
+          return fetchTr(text, "de", "tr").then(function (j) { return { j: j, s: "de", t: "tr" }; });
+        return { j: b, s: "tr", t: "de" };
+      }, function () { return { j: a, s: "tr", t: "de" }; });
     });
   }
 
@@ -319,6 +325,18 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
 
     var single = !/\s/.test(text);
     var main = mainText(j).trim();
+    // Google/yedek tekil kelimeyi bazen çoğul veriyor ("göz" → "Augen", artikel bulunamıyor).
+    // Önce sözlükte tekilini ara, yoksa çoğul ekini atıp listeye bak → "das Auge". Türkçe çoğul (-ler/-lar) yazıldıysa dokunma.
+    var tl = text.toLowerCase();
+    if (single && t === "de" && useArt && !/\s/.test(main) && !art(main) && !/l[ae]r$/.test(tl)) {
+      var nounE = dict.filter(function (e) { return e && isNoun(e[0]) && Array.isArray(e[1]); })[0];
+      var sg = nounE && nounE[1].filter(function (x) { return typeof x === "string" && x.length > 1 && main.indexOf(x) === 0 && art(x); })[0];
+      if (!sg) ["en", "n", "e", "s", "er"].some(function (e) {
+        if (main.length > e.length + 2 && main.endsWith(e) && artikel.has(main.slice(0, -e.length))) { sg = main.slice(0, -e.length); return true; }
+        return false;
+      });
+      if (sg) main = sg;
+    }
     if (single && t === "de" && useArt) main = withArt(main);
     lastMain = main;
 
