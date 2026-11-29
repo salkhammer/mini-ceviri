@@ -170,6 +170,35 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
     });
   }
 
+  // 1. yedek: Lingva (Google çevirisini aracı sunucu üzerinden getirir; sözlük anlamları da var)
+  var lingvaHosts = ["lingva.ml", "lingva.lunar.icu"];
+  function fetchLingva(host, text, s, t) {
+    var url = "https://" + host + "/api/v1/" + s + "/" + t + "/" + encodeURIComponent(text);
+    var ctl = new AbortController();
+    var timer = setTimeout(function () { ctl.abort(); }, 9000);
+    return fetch(url, { signal: ctl.signal, credentials: "omit", referrerPolicy: "no-referrer" }).then(function (r) {
+      clearTimeout(timer);
+      if (!r.ok) throw new Error("lingva http " + r.status);
+      return r.json();
+    }, function (e) { clearTimeout(timer); throw e; }).then(function (d) {
+      if (!d || typeof d.translation !== "string" || !d.translation) throw new Error("lingva: cevap yok");
+      var info = d.info || {}, dict = [];
+      (Array.isArray(info.extraTranslations) ? info.extraTranslations : []).forEach(function (g) {
+        var words = (Array.isArray(g && g.list) ? g.list : []).map(function (x) { return x && x.word; }).filter(function (x) { return typeof x === "string"; });
+        if (g && g.type && words.length) dict.push([String(g.type).toLowerCase(), words]);
+      });
+      return [[[d.translation]], dict, info.detectedSource || null, "yedek"];
+    });
+  }
+  function tryLingva(text, s, t, n) {
+    n = n || 0;
+    return fetchLingva(lingvaHosts[n], text, s, t).catch(function (e) {
+      lastErr += " / " + ((e && e.message) || e);
+      if (n + 1 < lingvaHosts.length) return tryLingva(text, s, t, n + 1);
+      throw e;
+    });
+  }
+
   function fetchTr(text, s, t) {
     var key = s + "|" + t + "|" + text;
     if (cache.has(key)) return Promise.resolve(cache.get(key));
@@ -181,10 +210,11 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
       }, function (e) {
         lastErr = "Google: " + ((e && e.message) || e);
         if (!(e && e.blocked) && n + 1 < 2) return attempt(n + 1);
-        return fetchBackup(text, s, t).then(function (j) { cache.set(key, j); return j; }, function (e2) {
-          lastErr += " / " + ((e2 && e2.message) || e2);
-          throw e2;
-        });
+        return tryLingva(text, s, t).catch(function () { return fetchBackup(text, s, t); })
+          .then(function (j) { cache.set(key, j); return j; }, function (e2) {
+            lastErr += " / " + ((e2 && e2.message) || e2);
+            throw e2;
+          });
       });
     }
     return attempt(0);
@@ -244,6 +274,7 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
     var text = q.value.trim();
     if (!text) return;
     var id = ++reqId, m = mode;
+    lastErr = "";
     go.disabled = true; go.textContent = "Çevriliyor...";
     showMsg("Çevriliyor...");
     Promise.all([resolve(text, m), waitList()]).then(function (all) {
@@ -288,7 +319,7 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
     var dir = document.createElement("div"); dir.className = "dir";
     var ds = document.createElement("span"); ds.textContent = (NAMES[s] || s) + " → " + (NAMES[t] || t);
     dir.appendChild(ds);
-    if (j[3] === "yedek") { var tg = document.createElement("span"); tg.className = "tag"; tg.textContent = "Yedek hizmet"; dir.appendChild(tg); }
+    if (j[3] === "yedek") { var tg = document.createElement("span"); tg.className = "tag"; tg.textContent = "Yedek hizmet"; tg.title = lastErr; dir.appendChild(tg); }
     out.appendChild(dir);
 
     var md = document.createElement("div"); md.className = "main"; render(md, main); out.appendChild(md);
@@ -321,6 +352,11 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
         box.appendChild(d);
       });
       out.appendChild(box);
+    }
+    if (j[3] === "yedek" && lastErr) {
+      var ed = document.createElement("div"); ed.className = "src"; ed.style.fontSize = ".72rem";
+      ed.textContent = "Ayrıntı: " + lastErr;
+      out.appendChild(ed);
     }
   }
 
