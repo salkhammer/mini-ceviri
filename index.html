@@ -155,7 +155,7 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
   var lastErr = "";
   function fetchBackup(text, s, t) {
     var src = s === "auto" ? (guessLang(text) || "tr") : s;
-    var url = "https://api.mymemory.translated.net/get?langpair=" + src + "%7C" + t + "&q=" + encodeURIComponent(text);
+    var url = "https://api.mymemory.translated.net/get?mt=1&langpair=" + src + "%7C" + t + "&q=" + encodeURIComponent(text);
     var ctl = new AbortController();
     var timer = setTimeout(function () { ctl.abort(); }, 10000);
     return fetch(url, { signal: ctl.signal, credentials: "omit", referrerPolicy: "no-referrer" }).then(function (r) {
@@ -165,6 +165,13 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
     }, function (e) { clearTimeout(timer); throw e; }).then(function (d) {
       var tx = d && d.responseData && d.responseData.translatedText;
       if (!tx || (d.responseStatus && +d.responseStatus !== 200)) throw new Error("yedek: " + ((d && d.responseDetails) || "cevap yok"));
+      // Tek kelimede kullanıcıların eklediği kayıtlar bazen bozuk ("Telefonnr."); makine çevirisi (MT) varsa onu tercih et
+      var single = !/\s/.test(text);
+      if (single && Array.isArray(d.matches)) {
+        var mt = d.matches.filter(function (x) { return x && x["created-by"] === "MT!" && typeof x.translation === "string"; })[0];
+        if (mt) tx = mt.translation;
+      }
+      if (single) tx = tx.replace(/[.,;:!?]+$/, "");
       tx = new DOMParser().parseFromString(tx, "text/html").documentElement.textContent;   // &#39; gibi kodları çöz (sadece metin alınır, çalıştırılmaz)
       return [[[tx]], null, null, "yedek"];
     });
