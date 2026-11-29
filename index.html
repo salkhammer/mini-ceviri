@@ -328,6 +328,15 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
     // Google/yedek tekil kelimeyi bazen çoğul veriyor ("göz" → "Augen", artikel bulunamıyor).
     // Önce sözlükte tekilini ara, yoksa çoğul ekini atıp listeye bak → "das Auge". Türkçe çoğul (-ler/-lar) yazıldıysa dokunma.
     var tl = text.toLowerCase();
+    // Google tek kelimede ana çeviriyi bazen yanlış veriyor ("göz" → "die Wimper"), sözlüğü ise doğru ("das Auge").
+    // Ana çeviri sözlükte en başta değilse sözlükteki ilk (en yaygın) ismi kullan.
+    if (single && t === "de" && !/\s/.test(main) && !/l[ae]r$/.test(tl) && /^[A-ZÄÖÜ]/.test(main)) {
+      var nounE0 = dict.filter(function (e) { return e && isNoun(e[0]) && Array.isArray(e[1]) && typeof e[1][0] === "string"; })[0];
+      var inDict = dict.some(function (e) { return e && Array.isArray(e[1]) && e[1][0] === main; });
+      if (nounE0 && !inDict) {
+        main = nounE0[1].filter(function (x) { return typeof x === "string" && x.length > 1 && x !== main && main.indexOf(x) === 0; })[0] || nounE0[1][0];
+      }
+    }
     if (single && t === "de" && useArt && !/\s/.test(main) && !art(main) && !/l[ae]r$/.test(tl)) {
       var nounE = dict.filter(function (e) { return e && isNoun(e[0]) && Array.isArray(e[1]); })[0];
       var sg = nounE && nounE[1].filter(function (x) { return typeof x === "string" && x.length > 1 && main.indexOf(x) === 0 && art(x); })[0];
