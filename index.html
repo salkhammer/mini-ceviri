@@ -103,12 +103,16 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
 
   // Artikel listesi (~100 bin Almanca isim, Wiktionary). Listede olmayan kelimede Google'ın artikeli kullanılır.
   var artikel = new Map();
-  fetch("artikel.txt").then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
+  // Liste yüklenmeden çeviri gösterilmez (yoksa ilk çeviride artikel çıkmıyordu)
+  var listReady = fetch("artikel.txt").then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
     t.split("\n").forEach(function (line) {
       var i = line.indexOf("\t");
       if (i > 0) artikel.set(line.slice(0, i), line.slice(i + 1).trim());
     });
   }).catch(function () {});
+  function waitList() {   // en fazla 15 sn bekle
+    return Promise.race([listReady, new Promise(function (ok) { setTimeout(ok, 15000); })]);
+  }
 
   function bySuffix(w) {
     var l = w.toLowerCase(), i;
@@ -219,7 +223,8 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
     var id = ++reqId, m = mode;
     go.disabled = true; go.textContent = "Çevriliyor...";
     showMsg("Çevriliyor...");
-    resolve(text, m).then(function (r) {
+    Promise.all([resolve(text, m), waitList()]).then(function (all) {
+      var r = all[0];
       if (id === reqId) showResult(text, r.j, r.s, r.t, m === 0);
     }, function (e) {
       if (id !== reqId) return;
