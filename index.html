@@ -81,12 +81,25 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
     </div>
   </section>
   <p class="legend"><span class="art der">der</span> · <span class="art die">die</span> · <span class="art das">das</span></p>
+  <p class="legend" id="ver" style="font-size:.7rem;opacity:.6">Sürüm 4</p>
 </main>
 
 <script>
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
+
+  // Ana ekrandan açılan sayfa telefon hafızasında eski haliyle kalabiliyor:
+  // açılınca ve tekrar öne gelince sunucudaki sürüme bak, yeniyse sayfayı yenile.
+  var VERSION = "Sürüm 4";
+  function checkUpdate() {
+    fetch("index.html?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
+      var m = t.match(/var VERSION = "([^"]+)"/);
+      if (m && m[1] !== VERSION) location.replace(location.pathname + "?v=" + Date.now());
+    }).catch(function () {});
+  }
+  checkUpdate();
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) checkUpdate(); });
   var q = $("q"), go = $("go"), out = $("out");
   var mode = 0, lastMain = "das Haus", reqId = 0;
   try { var sm = parseInt(localStorage.getItem("mod"), 10); if (sm >= 0 && sm <= 2) mode = sm; } catch (e) {}
