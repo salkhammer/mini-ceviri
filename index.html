@@ -81,7 +81,7 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
     </div>
   </section>
   <p class="legend"><span class="art der">der</span> · <span class="art die">die</span> · <span class="art das">das</span></p>
-  <p class="legend" id="ver" style="font-size:.7rem;opacity:.6">Sürüm 4</p>
+  <p class="legend" id="ver" style="font-size:.7rem;opacity:.6">Sürüm 5</p>
 </main>
 
 <script>
@@ -91,7 +91,7 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
 
   // Ana ekrandan açılan sayfa telefon hafızasında eski haliyle kalabiliyor:
   // açılınca ve tekrar öne gelince sunucudaki sürüme bak, yeniyse sayfayı yenile.
-  var VERSION = "Sürüm 4";
+  var VERSION = "Sürüm 5";
   function checkUpdate() {
     fetch("index.html?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
       var m = t.match(/var VERSION = "([^"]+)"/);
@@ -139,8 +139,10 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
   function art(word) {
     var w = word.trim();
     if (!w || w[0] === w[0].toLowerCase()) return null;   // Almanca isimler büyük harfle başlar
-    var a = artikel.get(w) || bySuffix(w) || googleArt.get(w) || null;
-    return a ? a.split("/")[0] : null;
+    var a = artikel.get(w);
+    // Listede birden fazla artikel varsa ("Messer" der/das) Google'ınkini seç; Google bilgi vermediyse hepsini göster
+    if (a && a.indexOf("/") >= 0) { var g = googleArt.get(w); return g && a.split("/").indexOf(g) >= 0 ? g : a; }
+    return a || bySuffix(w) || googleArt.get(w) || null;
   }
   function withArt(word) {
     var w = word.trim();
@@ -264,7 +266,14 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
     return fetchTr(text, "auto", "de").then(function (a) {
       var det = a && a[2];
       if (det === "de" || (det !== "tr" && sameText(mainText(a), text)))
-        return fetchTr(text, "de", "tr").then(function (j) { return { j: j, s: "de", t: "tr" }; });
+        return fetchTr(text, "de", "tr").then(function (j) {
+          // Almanca sanıldı ama Türkçeye çevirince aynı kaldıysa kelime aslında Türkçedir ("üzüm" gibi)
+          if (det === "de" && sameText(mainText(j), text))
+            return fetchTr(text, "tr", "de").then(function (b) {
+              return sameText(mainText(b), text) ? { j: j, s: "de", t: "tr" } : { j: b, s: "tr", t: "de" };
+            }, function () { return { j: j, s: "de", t: "tr" }; });
+          return { j: j, s: "de", t: "tr" };
+        });
       if (det === "tr" || (a && a[3] === "yedek" && !det)) return { j: a, s: "tr", t: "de" };
       // Google başka bir dil sandı ("göz" → Azerice, "die Wimper" çıkıyordu): açıkça Türkçe olarak tekrar sor
       return fetchTr(text, "tr", "de").then(function (b) {
@@ -338,26 +347,18 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
 
     var single = !/\s/.test(text);
     var main = mainText(j).trim();
-    // Google/yedek tekil kelimeyi bazen çoğul veriyor ("göz" → "Augen", artikel bulunamıyor).
-    // Önce sözlükte tekilini ara, yoksa çoğul ekini atıp listeye bak → "das Auge". Türkçe çoğul (-ler/-lar) yazıldıysa dokunma.
+    if (single) main = main.replace(/[.,;:!?]+$/, "");   // tek kelimede sondaki noktalama artikel aramasını bozmasın
     var tl = text.toLowerCase();
-    // Google tek kelimede ana çeviriyi bazen yanlış veriyor ("göz" → "die Wimper"), sözlüğü ise doğru ("das Auge").
-    // Ana çeviri sözlükte en başta değilse sözlükteki ilk (en yaygın) ismi kullan.
+    // Google tek kelimede ana çeviriyi bazen yanlış veriyor ("göz" → "die Wimper" ya da "Augen"), sözlüğü ise doğru ("das Auge").
+    // Ana çeviri hiçbir sözlük grubunun en başında değilse sözlükteki ilk (en yaygın) ismi kullan
+    // (çeviriyle başlayan daha kısa bir isim varsa onu: Augen → Auge). Türkçe çoğul (-ler/-lar) yazıldıysa dokunma.
     if (single && t === "de" && !/\s/.test(main) && !/l[ae]r$/.test(tl) && /^[A-ZÄÖÜ]/.test(main)) {
       var nounE0 = dict.filter(function (e) { return e && isNoun(e[0]) && Array.isArray(e[1]) && typeof e[1][0] === "string"; })[0];
-      var inDict = dict.some(function (e) { return e && Array.isArray(e[1]) && e[1][0] === main; });
+      var ml = main.toLowerCase();
+      var inDict = dict.some(function (e) { return e && Array.isArray(e[1]) && typeof e[1][0] === "string" && e[1][0].toLowerCase() === ml; });
       if (nounE0 && !inDict) {
         main = nounE0[1].filter(function (x) { return typeof x === "string" && x.length > 1 && x !== main && main.indexOf(x) === 0; })[0] || nounE0[1][0];
       }
-    }
-    if (single && t === "de" && useArt && !/\s/.test(main) && !art(main) && !/l[ae]r$/.test(tl)) {
-      var nounE = dict.filter(function (e) { return e && isNoun(e[0]) && Array.isArray(e[1]); })[0];
-      var sg = nounE && nounE[1].filter(function (x) { return typeof x === "string" && x.length > 1 && main.indexOf(x) === 0 && art(x); })[0];
-      if (!sg) ["en", "n", "e", "s", "er"].some(function (e) {
-        if (main.length > e.length + 2 && main.endsWith(e) && artikel.has(main.slice(0, -e.length))) { sg = main.slice(0, -e.length); return true; }
-        return false;
-      });
-      if (sg) main = sg;
     }
     if (single && t === "de" && useArt) main = withArt(main);
     lastMain = main;
@@ -373,6 +374,8 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
 
     if (single && s === "de" && useArt) {
       var w = text.replace(/[.,!?]+$/, ""), a = art(w);
+      // Küçük harfle yazılmış Almanca isim ("haus") → "das Haus"
+      if (!a && w && w[0] === w[0].toLowerCase()) { var wc = w[0].toUpperCase() + w.slice(1); a = art(wc); if (a) w = wc; }
       if (a) { var sd = document.createElement("div"); sd.className = "src"; render(sd, a + " " + w); out.appendChild(sd); }
     }
 
