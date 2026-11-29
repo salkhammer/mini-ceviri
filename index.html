@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mini Çeviri</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Çeviri">
+<meta name="theme-color" content="#2f5bd3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f5bd3'/%3E%3Ctext x='32' y='42' font-size='26' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3ETR%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Tek sütun, telefona göre: üstte yön seçici, ortada yazı kutusu, altta sonuç kartı */
+:root {
+  --bg: #f5f6f8; --card: #ffffff; --fg: #1d2430; --muted: #6b7380; --line: #dfe3ea;
+  --accent: #2f5bd3; --accent-fg: #ffffff; --err: #b3261e;
+  --der: #2563c9; --die: #c2343f; --das: #238052;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #12151b; --card: #1b2029; --fg: #e8ebf1; --muted: #9aa3b2; --line: #2c3340;
+  --accent: #7c9cff; --accent-fg: #0e1320; --err: #ff8a80;
+  --der: #79a8ff; --die: #ff8a94; --das: #6fd19c; color-scheme: dark } }
+* { box-sizing: border-box }
+html { -webkit-text-size-adjust: 100% }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 16px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-top: calc(16px + env(safe-area-inset-top, 0px)); padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)) }
+main { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px }
+h1 { font-size: 1.05rem; font-weight: 600; margin: 0 }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap }
+.seg { display: inline-flex; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 2px }
+.seg button { border: 0; background: transparent; color: var(--muted); font: 500 .85rem var(--sans); padding: 7px 10px; border-radius: 7px; cursor: pointer }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg) }
+textarea { width: 100%; min-height: 96px; resize: vertical; font: 1.05rem/1.4 var(--sans); color: var(--fg); background: var(--card);
+  border: 1px solid var(--line); border-radius: 12px; padding: 12px }
+textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.go { width: 100%; border: 0; border-radius: 12px; background: var(--accent); color: var(--accent-fg); font: 600 1rem var(--sans); padding: 13px; cursor: pointer }
+.go:disabled { opacity: .6; cursor: default }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0 }
+.dir { font-size: .8rem; color: var(--muted); display: flex; justify-content: space-between; gap: 8px }
+.tag { font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px }
+.main { font-size: 1.35rem; font-weight: 600; word-break: break-word; white-space: pre-wrap }
+.src { font-size: .95rem; color: var(--muted) }
+.art { font-weight: 700 }
+.art.der { color: var(--der) } .art.die { color: var(--die) } .art.das { color: var(--das) }
+.row { display: flex; gap: 8px; flex-wrap: wrap }
+.small { border: 1px solid var(--line); background: transparent; color: var(--fg); font: 500 .85rem var(--sans); padding: 7px 12px; border-radius: 8px; cursor: pointer }
+.alts { border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 6px }
+.alts h2 { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 }
+.alt { font-size: .95rem } .alt .pos { color: var(--muted) }
+.msg { color: var(--muted) } .msg.err { color: var(--err) }
+.legend { font-size: .78rem; color: var(--muted); text-align: center }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <h1>Mini Çeviri</h1>
+    <div class="seg" role="group" aria-label="Çeviri yönü">
+      <button type="button" data-mode="0" aria-pressed="true">Otomatik</button>
+      <button type="button" data-mode="1" aria-pressed="false">TR → DE</button>
+      <button type="button" data-mode="2" aria-pressed="false">DE → TR</button>
+    </div>
+  </div>
+
+  <textarea id="q" placeholder="Türkçe ya da Almanca yazın" aria-label="Çevrilecek yazı" enterkeyhint="go"></textarea>
+  <button class="go" id="go" type="button">Çevir</button>
+
+  <section class="card" id="out" aria-live="polite">
+    <div class="dir"><span>Türkçe → Almanca</span><span class="tag">Örnek</span></div>
+    <div class="main"><span class="art das">das</span> Haus</div>
+    <div class="src">ev</div>
+    <div class="row"><button class="small" id="copy" type="button">Kopyala</button></div>
+    <div class="alts">
+      <h2>Diğer anlamlar</h2>
+      <div class="alt"><span class="pos">isim: </span><span><span class="art das">das</span> Zuhause, <span class="art das">das</span> Heim</span></div>
+    </div>
+  </section>
+  <p class="legend"><span class="art der">der</span> · <span class="art die">die</span> · <span class="art das">das</span></p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var q = $("q"), go = $("go"), out = $("out");
+  var mode = 0, lastMain = "das Haus", reqId = 0;
+  try { var sm = parseInt(localStorage.getItem("mod"), 10); if (sm >= 0 && sm <= 2) mode = sm; } catch (e) {}
+
+  // Yön düğmeleri: Otomatik / TR→DE / DE→TR
+  var segBtns = document.querySelectorAll(".seg button");
+  function paintMode() { segBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.mode === mode)); }); }
+  segBtns.forEach(function (b) { b.addEventListener("click", function () {
+    mode = +b.dataset.mode; paintMode();
+    try { localStorage.setItem("mod", String(mode)); } catch (e) {}
+    if (q.value.trim()) translate();
+  }); });
+  paintMode();
+
+  // Artikel listesi (~100 bin Almanca isim, Wiktionary). Listede olmayan kelimede Google'ın artikeli kullanılır.
+  var artikel = new Map();
+  fetch("artikel.txt").then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
+    t.split("\n").forEach(function (line) {
+      var i = line.indexOf("\t");
+      if (i > 0) artikel.set(line.slice(0, i), line.slice(i + 1).trim());
+    });
+  }).catch(function () {});
+
+  function bySuffix(w) {
+    var l = w.toLowerCase(), i;
+    var die = ["keit", "heit", "ung", "schaft", "tion", "sion", "tät"], das = ["chen", "lein"];
+    for (i = 0; i < die.length; i++) if (l.endsWith(die[i]) && l.length > die[i].length + 2) return "die";
+    for (i = 0; i < das.length; i++) if (l.endsWith(das[i]) && l.length > das[i].length + 2) return "das";
+    if (l.endsWith("ismus") && l.length > 7) return "der";
+    return null;
+  }
+  var googleArt = new Map();
+  function art(word) {
+    var w = word.trim();
+    if (!w || w[0] === w[0].toLowerCase()) return null;   // Almanca isimler büyük harfle başlar
+    var a = artikel.get(w) || bySuffix(w) || googleArt.get(w) || null;
+    return a ? a.split("/")[0] : null;
+  }
+  function withArt(word) {
+    var w = word.trim();
+    if (/\s/.test(w)) return w;
+    var a = art(w);
+    return a ? a + " " + w : w;
+  }
+
+  // Google'ın (resmi olmayan) çeviri adresi; bağlantı kararsız olabilir diye yedek adres
+  var hosts = ["translate.googleapis.com", "clients5.google.com"];
+  var preferred = 0, cache = new Map();
+  function fetchOne(host, text, s, t) {
+    var url = "https://" + host + "/translate_a/single?client=gtx&sl=" + s + "&tl=" + t + "&dt=t&dt=bd&q=" + encodeURIComponent(text);
+    var ctl = new AbortController();
+    var timer = setTimeout(function () { ctl.abort(); }, 8000);
+    return fetch(url, { signal: ctl.signal, credentials: "omit", referrerPolicy: "no-referrer" }).then(function (r) {
+      clearTimeout(timer);
+      if (r.status === 429) { var e = new Error("blocked"); e.blocked = true; throw e; }
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    }, function (e) { clearTimeout(timer); throw e; });
+  }
+  function fetchTr(text, s, t) {
+    var key = s + "|" + t + "|" + text;
+    if (cache.has(key)) return Promise.resolve(cache.get(key));
+    var first = preferred;
+    function attempt(n) {
+      var idx = (first + n) % hosts.length;
+      return fetchOne(hosts[idx], text, s, t).then(function (j) {
+        preferred = idx; cache.set(key, j); return j;
+      }, function (e) {
+        if (e && e.blocked) throw e;
+        if (n + 1 < 3) return attempt(n + 1);
+        throw e;
+      });
+    }
+    return attempt(0);
+  }
+
+  function mainText(j) {
+    var s = "";
+    if (j && Array.isArray(j[0])) j[0].forEach(function (seg) { if (seg && typeof seg[0] === "string") s += seg[0]; });
+    return s;
+  }
+  function guessLang(text) {
+    if (/[ıİğĞşŞçÇ]/.test(text)) return "tr";
+    if (/[äÄß]/.test(text)) return "de";
+    return null;
+  }
+  function sameText(a, b) {
+    var trim = function (x) { return x.replace(/^[\s.,!?]+|[\s.,!?]+$/g, "").toLowerCase(); };
+    return trim(a) === trim(b);
+  }
+
+  // Yönü belirle ve çeviriyi getir (bilgisayardaki Mini Çeviri ile aynı mantık)
+  function resolve(text, m) {
+    if (m === 1) return fetchTr(text, "tr", "de").then(function (j) { return { j: j, s: "tr", t: "de" }; });
+    if (m === 2) return fetchTr(text, "de", "tr").then(function (j) { return { j: j, s: "de", t: "tr" }; });
+    var g = guessLang(text);
+    if (g) { var t0 = g === "de" ? "tr" : "de"; return fetchTr(text, g, t0).then(function (j) { return { j: j, s: g, t: t0 }; }); }
+    return fetchTr(text, "auto", "de").then(function (a) {
+      var det = a && a[2];
+      if (det === "de" || (det !== "tr" && sameText(mainText(a), text)))
+        return fetchTr(text, "de", "tr").then(function (j) { return { j: j, s: "de", t: "tr" }; });
+      return { j: a, s: "tr", t: "de" };
+    });
+  }
+
+  // Artikeli renkli göster (değerler metin olarak eklenir)
+  function render(el, text) {
+    el.textContent = "";
+    String(text).split(/(\b(?:der|die|das)\b)/).forEach(function (p) {
+      if (p === "der" || p === "die" || p === "das") {
+        var s = document.createElement("span"); s.className = "art " + p; s.textContent = p; el.appendChild(s);
+      } else if (p) el.appendChild(document.createTextNode(p));
+    });
+  }
+  function showMsg(text, isErr) {
+    out.textContent = "";
+    var p = document.createElement("div");
+    p.className = "msg" + (isErr ? " err" : "");
+    p.textContent = text;
+    out.appendChild(p);
+  }
+
+  var NAMES = { tr: "Türkçe", de: "Almanca" };
+  var POS = { noun: "isim", verb: "fiil", adjective: "sıfat", adverb: "zarf", pronoun: "zamir",
+    preposition: "edat", conjunction: "bağlaç", interjection: "ünlem" };
+
+  function translate() {
+    var text = q.value.trim();
+    if (!text) return;
+    var id = ++reqId, m = mode;
+    go.disabled = true; go.textContent = "Çevriliyor...";
+    showMsg("Çevriliyor...");
+    resolve(text, m).then(function (r) {
+      if (id === reqId) showResult(text, r.j, r.s, r.t, m === 0);
+    }, function (e) {
+      if (id !== reqId) return;
+      showMsg(e && e.blocked
+        ? "Google çok fazla istek geldiği için geçici olarak engelledi. Biraz sonra tekrar deneyin."
+        : "Çeviri alınamadı. İnternet bağlantınızı kontrol edip Çevir'e tekrar basın.", true);
+    }).then(function () {
+      if (id === reqId) { go.disabled = false; go.textContent = "Çevir"; }
+    });
+  }
+
+  function showResult(text, j, s, t, showDir) {
+    if (!j) { showMsg("Çeviri alınamadı. Çevir'e tekrar basın.", true); return; }
+    var dict = Array.isArray(j[1]) ? j[1] : [];
+    var hasNoun = dict.some(function (e) { return e && e[0] === "noun"; });
+    var useArt = hasNoun || dict.length === 0;   // "Hallo" gibi ünlemlere artikel ekleme
+
+    googleArt.clear();
+    if (t === "de") dict.forEach(function (e) {
+      (Array.isArray(e && e[2]) ? e[2] : []).forEach(function (d) {
+        if (d && typeof d[0] === "string" && /^(der|die|das)$/.test(d[4])) googleArt.set(d[0].trim(), d[4]);
+      });
+    });
+
+    var single = !/\s/.test(text);
+    var main = mainText(j).trim();
+    if (single && t === "de" && useArt) main = withArt(main);
+    lastMain = main;
+
+    out.textContent = "";
+    var dir = document.createElement("div"); dir.className = "dir";
+    var ds = document.createElement("span"); ds.textContent = (NAMES[s] || s) + " → " + (NAMES[t] || t);
+    dir.appendChild(ds); out.appendChild(dir);
+
+    var md = document.createElement("div"); md.className = "main"; render(md, main); out.appendChild(md);
+
+    if (single && s === "de" && useArt) {
+      var w = text.replace(/[.,!?]+$/, ""), a = art(w);
+      if (a) { var sd = document.createElement("div"); sd.className = "src"; render(sd, a + " " + w); out.appendChild(sd); }
+    }
+
+    var row = document.createElement("div"); row.className = "row";
+    var cp = document.createElement("button"); cp.className = "small"; cp.type = "button"; cp.textContent = "Kopyala";
+    cp.addEventListener("click", function () { copyText(cp); });
+    row.appendChild(cp); out.appendChild(row);
+
+    var rows = [];
+    dict.forEach(function (e) {
+      if (!e || !Array.isArray(e[1])) return;
+      var pos = String(e[0] || "");
+      var words = e[1].filter(function (x) { return typeof x === "string"; }).slice(0, 6)
+        .map(function (x) { return t === "de" && pos === "noun" ? withArt(x) : x; });
+      if (words.length) rows.push([POS[pos] || pos, words.join(", ")]);
+    });
+    if (rows.length) {
+      var box = document.createElement("div"); box.className = "alts";
+      var h = document.createElement("h2"); h.textContent = "Diğer anlamlar"; box.appendChild(h);
+      rows.forEach(function (rw) {
+        var d = document.createElement("div"); d.className = "alt";
+        if (rw[0]) { var p = document.createElement("span"); p.className = "pos"; p.textContent = rw[0] + ": "; d.appendChild(p); }
+        var sp = document.createElement("span"); render(sp, rw[1]); d.appendChild(sp);
+        box.appendChild(d);
+      });
+      out.appendChild(box);
+    }
+  }
+
+  function copyText(btn) {
+    if (!lastMain) return;
+    var done = function () { btn.textContent = "Kopyalandı ✓"; setTimeout(function () { btn.textContent = "Kopyala"; }, 1500); };
+    var fallback = function () { q.value = lastMain; q.select(); };
+    try { navigator.clipboard.writeText(lastMain).then(done, fallback); } catch (e) { fallback(); }
+  }
+  $("copy").addEventListener("click", function () { copyText($("copy")); });
+
+  go.addEventListener("click", translate);
+  // Enter = çevir, Shift+Enter = yeni satır
+  q.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); translate(); }
+  });
+})();
+</script>
+</body>
+</html>
