@@ -140,7 +140,7 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
   var hosts = ["translate.googleapis.com", "clients5.google.com"];
   var preferred = 0, cache = new Map();
   function fetchOne(host, text, s, t) {
-    var url = "https://" + host + "/translate_a/single?client=gtx&sl=" + s + "&tl=" + t + "&dt=t&dt=bd&q=" + encodeURIComponent(text);
+    var url = "https://" + host + "/translate_a/single?client=gtx&sl=" + s + "&tl=" + t + "&hl=en&dt=t&dt=bd&q=" + encodeURIComponent(text);
     var ctl = new AbortController();
     var timer = setTimeout(function () { ctl.abort(); }, 8000);
     return fetch(url, { signal: ctl.signal, credentials: "omit", referrerPolicy: "no-referrer" }).then(function (r) {
@@ -239,7 +239,9 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
   function showResult(text, j, s, t, showDir) {
     if (!j) { showMsg("Çeviri alınamadı. Çevir'e tekrar basın.", true); return; }
     var dict = Array.isArray(j[1]) ? j[1] : [];
-    var hasNoun = dict.some(function (e) { return e && e[0] === "noun"; });
+    // Telefon Türkçe olunca Google kelime türünü Türkçe yazabiliyor ("isim"); hl=en ile İngilizce istenir, yine de ikisi de kabul
+    var isNoun = function (p) { return p === "noun" || p === "isim" || p === "Substantiv"; };
+    var hasNoun = dict.some(function (e) { return e && isNoun(e[0]); });
     var useArt = hasNoun || dict.length === 0;   // "Hallo" gibi ünlemlere artikel ekleme
 
     googleArt.clear();
@@ -276,7 +278,7 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
       if (!e || !Array.isArray(e[1])) return;
       var pos = String(e[0] || "");
       var words = e[1].filter(function (x) { return typeof x === "string"; }).slice(0, 6)
-        .map(function (x) { return t === "de" && pos === "noun" ? withArt(x) : x; });
+        .map(function (x) { return t === "de" && isNoun(pos) ? withArt(x) : x; });
       if (words.length) rows.push([POS[pos] || pos, words.join(", ")]);
     });
     if (rows.length) {
