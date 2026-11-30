@@ -81,7 +81,7 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
     </div>
   </section>
   <p class="legend"><span class="art der">der</span> · <span class="art die">die</span> · <span class="art das">das</span></p>
-  <p class="legend" id="ver" style="font-size:.7rem;opacity:.6">Sürüm 5</p>
+  <p class="legend" id="ver" style="font-size:.7rem;opacity:.6">Sürüm 6</p>
 </main>
 
 <script>
@@ -91,7 +91,7 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
 
   // Ana ekrandan açılan sayfa telefon hafızasında eski haliyle kalabiliyor:
   // açılınca ve tekrar öne gelince sunucudaki sürüme bak, yeniyse sayfayı yenile.
-  var VERSION = "Sürüm 5";
+  var VERSION = "Sürüm 6";
   function checkUpdate() {
     fetch("index.html?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
       var m = t.match(/var VERSION = "([^"]+)"/);
@@ -165,34 +165,11 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
       return r.json();
     }, function (e) { clearTimeout(timer); throw e; });
   }
-  // Yedek hizmet: MyMemory (ücretsiz, hesap gerekmez). Google'a ulaşılamazsa kullanılır.
-  // Cevabı Google'ın biçimine çevirir: [[[çeviri]], null, null]
+  // MyMemory yedeği kaldırıldı (2026-11-30): çeviri kalitesi kötüydü.
+  // Lingva da olmazsa hata ve "Google Çeviri'de aç" düğmesi gösterilir.
   var lastErr = "";
-  function fetchBackup(text, s, t) {
-    var src = s === "auto" ? (guessLang(text) || "tr") : s;
-    var url = "https://api.mymemory.translated.net/get?mt=1&langpair=" + src + "%7C" + t + "&q=" + encodeURIComponent(text);
-    var ctl = new AbortController();
-    var timer = setTimeout(function () { ctl.abort(); }, 10000);
-    return fetch(url, { signal: ctl.signal, credentials: "omit", referrerPolicy: "no-referrer" }).then(function (r) {
-      clearTimeout(timer);
-      if (!r.ok) throw new Error("yedek http " + r.status);
-      return r.json();
-    }, function (e) { clearTimeout(timer); throw e; }).then(function (d) {
-      var tx = d && d.responseData && d.responseData.translatedText;
-      if (!tx || (d.responseStatus && +d.responseStatus !== 200)) throw new Error("yedek: " + ((d && d.responseDetails) || "cevap yok"));
-      // Tek kelimede kullanıcıların eklediği kayıtlar bazen bozuk ("Telefonnr."); makine çevirisi (MT) varsa onu tercih et
-      var single = !/\s/.test(text);
-      if (single && Array.isArray(d.matches)) {
-        var mt = d.matches.filter(function (x) { return x && x["created-by"] === "MT!" && typeof x.translation === "string"; })[0];
-        if (mt) tx = mt.translation;
-      }
-      if (single) tx = tx.replace(/[.,;:!?]+$/, "");
-      tx = new DOMParser().parseFromString(tx, "text/html").documentElement.textContent;   // &#39; gibi kodları çöz (sadece metin alınır, çalıştırılmaz)
-      return [[[tx]], null, null, "yedek"];
-    });
-  }
 
-  // 1. yedek: Lingva (Google çevirisini aracı sunucu üzerinden getirir; sözlük anlamları da var)
+  // Yedek: Lingva (Google çevirisini aracı sunucu üzerinden getirir; sözlük anlamları da var)
   var lingvaHosts = ["lingva.lunar.icu", "lingva.garudalinux.org", "translate.plausibility.cloud", "lingva.ml"];
   function fetchLingva(host, text, s, t) {
     var url = "https://" + host + "/api/v1/" + s + "/" + t + "/" + encodeURIComponent(text);
@@ -232,7 +209,7 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
       }, function (e) {
         lastErr = "Google: " + ((e && e.message) || e);
         if (!(e && e.blocked) && n + 1 < hosts.length) return attempt(n + 1);
-        return tryLingva(text, s, t).catch(function () { return fetchBackup(text, s, t); })
+        return tryLingva(text, s, t)
           .then(function (j) { cache.set(key, j); return j; }, function (e2) {
             lastErr += " / " + ((e2 && e2.message) || e2);
             throw e2;
@@ -321,7 +298,13 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
       if (id !== reqId) return;
       showMsg(e && e.blocked
         ? "Google çok fazla istek geldiği için geçici olarak engelledi. Biraz sonra tekrar deneyin."
-        : "Çeviri alınamadı. Çevir'e tekrar basın.", true);
+        : "Google şu an cevap vermiyor. Çevir'e tekrar basın.", true);
+      // Aynı metni Google Çeviri sitesinde aç
+      var sl = m === 1 ? "tr" : m === 2 ? "de" : (guessLang(text) || "auto"), tl2 = sl === "de" ? "tr" : "de";
+      var ga = document.createElement("a"); ga.className = "small"; ga.style.textDecoration = "none"; ga.style.alignSelf = "flex-start";
+      ga.href = "https://translate.google.com/?sl=" + sl + "&tl=" + tl2 + "&text=" + encodeURIComponent(text) + "&op=translate";
+      ga.target = "_blank"; ga.rel = "noopener noreferrer"; ga.textContent = "Google Çeviri'de aç";
+      out.appendChild(ga);
       var d = document.createElement("div"); d.className = "src"; d.style.fontSize = ".75rem";
       d.textContent = "Ayrıntı: " + (lastErr || ((e && e.message) || String(e)));
       out.appendChild(d);
