@@ -217,6 +217,9 @@ anprobieren	+ Akkusativ · etwas anprobieren
 ändern	+ Akkusativ · etwas ändern
 wechseln	+ Akkusativ · etwas wechseln
 tauschen	+ Akkusativ · etwas tauschen; mit + Dat · mit jemandem tauschen
+umtauschen	+ Akkusativ · etwas umtauschen; gegen + Akk · etwas gegen etwas umtauschen; in + Akk · Euro in Lira umtauschen
+austauschen	+ Akkusativ · etwas austauschen; gegen + Akk · etwas gegen etwas austauschen
+verändern	+ Akkusativ · etwas verändern; sich verändern
 spielen	+ Akkusativ · etwas spielen (Fußball, Klavier); mit + Dat · mit jemandem spielen
 füllen	+ Akkusativ · etwas füllen
 ziehen	+ Akkusativ · etwas ziehen

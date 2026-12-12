@@ -83,7 +83,7 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
     </div>
   </section>
   <p class="legend"><span class="art der">der</span> · <span class="art die">die</span> · <span class="art das">das</span></p>
-  <p class="legend" id="ver" style="font-size:.7rem;opacity:.6">Sürüm 8</p>
+  <p class="legend" id="ver" style="font-size:.7rem;opacity:.6">Sürüm 9</p>
 </main>
 
 <script>
@@ -93,7 +93,7 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
 
   // Ana ekrandan açılan sayfa telefon hafızasında eski haliyle kalabiliyor:
   // açılınca ve tekrar öne gelince sunucudaki sürüme bak, yeniyse sayfayı yenile.
-  var VERSION = "Sürüm 8";
+  var VERSION = "Sürüm 9";
   function checkUpdate() {
     fetch("index.html?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
       var m = t.match(/var VERSION = "([^"]+)"/);

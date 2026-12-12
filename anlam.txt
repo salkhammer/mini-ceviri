@@ -39,7 +39,7 @@ yaşamak	leben: hayatta olmak, bir yerde yaşamak | wohnen: bir evde oturmak | e
 oturmak	sitzen: oturuyor olmak | sich setzen: oturmak (hareket) | wohnen: ikamet etmek
 yatmak	liegen: yatıyor olmak | sich hinlegen: uzanmak | ins Bett gehen: yatmaya gitmek
 kalkmak	aufstehen: yataktan, ayağa kalkmak | abfahren: tren, otobüs kalkmak | abfliegen: uçak kalkmak
-değiştirmek	ändern: bir şeyi değiştirmek | wechseln: para, lastik, iş değiştirmek | tauschen: takas etmek | sich umziehen: kıyafet değiştirmek
+değiştirmek	ändern: bir şeyi değiştirmek (plan, metin, karar) | verändern: köklü değiştirmek, dönüştürmek | wechseln: para, lastik, iş değiştirmek | umtauschen: mağazada ürünü değiştirmek; döviz bozdurmak | austauschen: parçayı yenisiyle değiştirmek | tauschen: takas etmek | sich umziehen: kıyafet değiştirmek
 sevmek	lieben: aşkla sevmek | mögen: hoşlanmak | gern + fiil: yapmayı sevmek ("Ich lese gern")
 istemek	wollen: istemek (kesin) | möchten: istemek (kibar) | bitten um: rica etmek | verlangen: talep etmek
 dönmek	zurückkommen: geri gelmek | sich drehen: kendi etrafında dönmek | abbiegen: sağa/sola dönmek
