@@ -1,0 +1,71 @@
+# Turkce fiilin Almancada hangi durumda hangi fiil oldugu (elle hazirlandi, 2026-12-12).
+# Bicim: türkçe fiil<TAB>almanca: ne için | almanca: ne için | ...   (# ile baslayan satir okunmaz)
+açmak	öffnen: kapı, pencere, şişe, dosya (genel) | aufmachen: kapı, pencere, paket (günlük dil) | einschalten / anmachen: ışık, televizyon, cihaz | eröffnen: dükkân, banka hesabı, toplantı | aufschlagen: kitap, gazete
+kapatmak	schließen: kapı, pencere, dükkân (genel) | zumachen: kapı, pencere (günlük dil) | ausschalten / ausmachen: ışık, televizyon, cihaz | auflegen: telefonu kapatmak | zuklappen: laptop, kitap
+almak	nehmen: eline almak, seçip almak | kaufen: satın almak | bekommen / erhalten: birinden almak (mektup, maaş, hediye) | holen: gidip getirmek | abholen: birini/bir şeyi bir yerden almak
+koymak	stellen: dik koymak (şişe, sandalye) | legen: yatırarak koymak (kitap, telefon) | setzen: oturtmak (çocuk) | stecken: içine sokmak (cebe, anahtar) | tun: günlük dilde genel
+bakmak	schauen / gucken: bakmak (günlük dil) | ansehen / anschauen: bir şeye bakmak, incelemek | sich kümmern um: çocuğa, hastaya bakmak | nachsehen / nachschauen: kontrol etmek, araştırmak
+söylemek	sagen: bir şey söylemek (genel) | erzählen: anlatmak | singen: şarkı söylemek
+bilmek	wissen: bilgi, gerçek ("Ich weiß, dass ...") | kennen: kişi, yer, şey tanımak | können: dil, beceri bilmek ("Ich kann Deutsch")
+gitmek	gehen: yürüyerek, genel | fahren: araçla (araba, tren, otobüs) | fliegen: uçakla
+gelmek	kommen: gelmek (genel) | ankommen: varmak, ulaşmak | mitkommen: birlikte gelmek
+tanımak	kennen: tanıyor olmak | kennenlernen: tanışmak | erkennen: görünce tanımak
+tanışmak	kennenlernen: biriyle tanışmak | sich kennen: birbirini tanımak
+çalışmak	arbeiten: iş, çalışmak | lernen: ders çalışmak | funktionieren: makine çalışmak | studieren: üniversitede okumak | versuchen: uğraşmak, denemek
+okumak	lesen: kitap, yazı okumak | studieren: üniversitede okumak | zur Schule gehen: okula gitmek
+beklemek	warten (auf + Akk): birini/bir şeyi beklemek | erwarten: ummak, misafir/bebek beklemek
+dinlemek	hören: müzik, radyo dinlemek | zuhören (+ Dativ): birini dikkatle dinlemek
+giymek	anziehen: üstüne giymek (hareket) | tragen: giyiyor olmak | aufsetzen: şapka, gözlük takmak
+çıkarmak	ausziehen: giysi çıkarmak | herausnehmen: içinden çıkarmak | abnehmen: şapka, gözlük çıkarmak
+düşünmek	denken (an + Akk): birini/bir şeyi düşünmek | nachdenken (über + Akk): üzerinde düşünmek | finden / meinen: fikri olmak ("Ich finde ...")
+öğrenmek	lernen: çalışarak öğrenmek | erfahren: haber almak, duymak | herausfinden: araştırıp öğrenmek
+öğretmek	beibringen: birine bir şey öğretmek | unterrichten / lehren: ders vermek
+bulmak	finden: bulmak | herausfinden: ortaya çıkarmak, keşfetmek
+anlamak	verstehen: anlamak (genel) | begreifen: kavramak
+getirmek	bringen: getirmek, götürmek | holen: gidip getirmek | mitbringen: yanında getirmek
+götürmek	bringen: bir yere götürmek | mitnehmen: yanına alıp götürmek
+kalmak	bleiben: bir yerde kalmak | übernachten: gecelemek (otel) | übrig bleiben: artmak, geriye kalmak
+yapmak	machen: yapmak (genel) | tun: yapmak (genel, biraz resmî) | bauen: inşa etmek | kochen: yemek yapmak
+binmek	einsteigen: araca binmek | fahren: bisiklete/araca binip sürmek ("Fahrrad fahren") | reiten: ata binmek
+inmek	aussteigen: araçtan inmek | hinuntergehen: merdivenden inmek | landen: uçak inmek
+çekmek	ziehen: çekmek | fotografieren: fotoğraf çekmek | abheben: para çekmek | leiden: acı çekmek
+tutmak	halten: elinde tutmak | festhalten: sıkıca tutmak | mieten: ev tutmak, kiralamak | reservieren: yer tutmak
+kullanmak	benutzen / verwenden: bir şeyi kullanmak | fahren: araba kullanmak
+konuşmak	sprechen: dil konuşmak, biriyle konuşmak | reden: konuşmak (günlük dil) | sich unterhalten: sohbet etmek
+anlatmak	erzählen: hikâye, olay anlatmak | erklären: açıklamak | beschreiben: tarif etmek
+vermek	geben: vermek (genel) | schenken: hediye vermek | abgeben: teslim etmek
+hatırlamak	sich erinnern (an + Akk): hatırlamak | denken an: unutmamak
+yaşamak	leben: hayatta olmak, bir yerde yaşamak | wohnen: bir evde oturmak | erleben: bir şey yaşamak (deneyim)
+oturmak	sitzen: oturuyor olmak | sich setzen: oturmak (hareket) | wohnen: ikamet etmek
+yatmak	liegen: yatıyor olmak | sich hinlegen: uzanmak | ins Bett gehen: yatmaya gitmek
+kalkmak	aufstehen: yataktan, ayağa kalkmak | abfahren: tren, otobüs kalkmak | abfliegen: uçak kalkmak
+değiştirmek	ändern: bir şeyi değiştirmek | wechseln: para, lastik, iş değiştirmek | tauschen: takas etmek | sich umziehen: kıyafet değiştirmek
+sevmek	lieben: aşkla sevmek | mögen: hoşlanmak | gern + fiil: yapmayı sevmek ("Ich lese gern")
+istemek	wollen: istemek (kesin) | möchten: istemek (kibar) | bitten um: rica etmek | verlangen: talep etmek
+dönmek	zurückkommen: geri gelmek | sich drehen: kendi etrafında dönmek | abbiegen: sağa/sola dönmek
+çalmak	stehlen: hırsızlık | klingeln: zil, telefon çalmak | spielen: enstrüman çalmak
+geçmek	vorbeigehen / vorbeifahren: yanından geçmek | bestehen: sınavı geçmek | überholen: sollamak | vergehen: zaman geçmek
+bitirmek	beenden: bir şeyi sonlandırmak | fertig machen: işi bitirmek | abschließen: okul, eğitim bitirmek
+doldurmak	füllen: kap doldurmak | ausfüllen: form doldurmak | tanken: benzin almak
+aramak	suchen: bir şeyi aramak | anrufen: telefonla aramak
+yakmak	anzünden: mum, sigara yakmak | verbrennen: yakıp yok etmek | einschalten / anmachen: ışık yakmak
+söndürmek	löschen: ateş söndürmek | ausmachen: ışık, mum söndürmek
+kırmak	zerbrechen: bardak, tabak kırmak | brechen: kemik, kural kırmak | kränken / verletzen: gönül kırmak
+yıkamak	waschen: giysi, el, araba yıkamak | spülen: bulaşık yıkamak
+temizlemek	putzen: ev, diş temizlemek | sauber machen: temizlemek (günlük dil) | reinigen: temizlemek (resmî, kuru temizleme)
+dikmek	nähen: dikiş dikmek | pflanzen: ağaç, çiçek dikmek
+girmek	hineingehen / reingehen: içeri girmek | betreten: bir yere girmek (resmî) | einsteigen: araca binmek
+çıkmak	hinausgehen / rausgehen: dışarı çıkmak | aussteigen: araçtan inmek | ausgehen: eğlenmeye çıkmak | steigen: yukarı çıkmak
+hissetmek	fühlen: hissetmek | sich fühlen: kendini ... hissetmek | spüren: fark etmek, sezmek
+kazanmak	gewinnen: yarışma, oyun kazanmak | verdienen: para kazanmak
+harcamak	ausgeben: para harcamak | verbringen: zaman geçirmek
+geçirmek	verbringen: zaman geçirmek
+sürmek	dauern: zaman sürmek | fahren: araç sürmek | streichen: sürmek (tereyağı, boya)
+denemek	versuchen: yapmaya çalışmak | probieren: tadına bakmak, denemek | anprobieren: giysi denemek
+atmak	werfen: atmak, fırlatmak | wegwerfen: çöpe atmak | einwerfen: mektup atmak
+kesmek	schneiden: kesmek | unterbrechen: söz kesmek | fällen: ağaç kesmek
+taşımak	tragen: elde taşımak | transportieren: nakletmek
+taşınmak	umziehen: ev taşınmak
+göndermek	schicken / senden: göndermek | weiterleiten: e-postayı iletmek | zurückschicken: geri göndermek
+ödemek	bezahlen / zahlen: ödemek
+sormak	fragen: soru sormak | sich erkundigen: bilgi almak

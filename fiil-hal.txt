@@ -1,0 +1,283 @@
+# Fiillerin hangi hali istedigi (elle hazirlandi, 2026-12-12). Bicim: fiil<TAB>kullanim; kullanim
+# Akkusativ = neyi/kimi (-i hali), Dativ = kime (-e hali). Satir basinda # olanlar okunmaz.
+sein	+ Nominativ · Er ist Lehrer.
+werden	+ Nominativ · Sie wird Ärztin.
+bleiben	+ Nominativ · Er bleibt mein Freund.
+heißen	+ Nominativ · Ich heiße Emre.
+helfen	+ Dativ · jemandem helfen
+danken	+ Dativ · jemandem danken; für + Akk · für etwas danken
+gefallen	+ Dativ · Das gefällt mir.
+gehören	+ Dativ · Das gehört mir.; zu + Dat · zu etwas gehören
+gratulieren	+ Dativ · jemandem gratulieren; zu + Dat · zum Geburtstag gratulieren
+antworten	+ Dativ · jemandem antworten; auf + Akk · auf eine Frage antworten
+begegnen	+ Dativ · jemandem begegnen
+folgen	+ Dativ · jemandem folgen
+glauben	+ Akkusativ · etwas glauben; + Dativ · jemandem glauben; an + Akk · an etwas glauben
+passen	+ Dativ · Das passt mir.; zu + Dat · zu etwas passen
+schmecken	+ Dativ · Das schmeckt mir.
+fehlen	+ Dativ · Du fehlst mir.
+gelingen	+ Dativ · Es gelingt mir.
+passieren	+ Dativ · Was ist dir passiert?
+vertrauen	+ Dativ · jemandem vertrauen
+misstrauen	+ Dativ · jemandem misstrauen
+zuhören	+ Dativ · jemandem zuhören
+zustimmen	+ Dativ · jemandem zustimmen
+widersprechen	+ Dativ · jemandem widersprechen
+verzeihen	+ Dativ + Akkusativ · jemandem etwas verzeihen
+raten	+ Dativ · jemandem raten; zu + Dat · zu etwas raten
+schaden	+ Dativ · jemandem schaden
+nützen	+ Dativ · jemandem nützen
+gehorchen	+ Dativ · jemandem gehorchen
+ähneln	+ Dativ · jemandem ähneln
+gleichen	+ Dativ · jemandem gleichen
+drohen	+ Dativ · jemandem drohen; mit + Dat · mit etwas drohen
+zusehen	+ Dativ · jemandem zusehen
+zuschauen	+ Dativ · jemandem zuschauen
+wehtun	+ Dativ · Mir tut der Kopf weh.
+leidtun	+ Dativ · Es tut mir leid.
+stehen	+ Dativ · Das Kleid steht dir.
+genügen	+ Dativ · Das genügt mir.
+dienen	+ Dativ · jemandem dienen
+ausweichen	+ Dativ · jemandem ausweichen
+imponieren	+ Dativ · jemandem imponieren
+kündigen	+ Dativ · jemandem kündigen; + Akkusativ · den Vertrag kündigen
+geben	+ Dativ + Akkusativ · jemandem etwas geben
+schenken	+ Dativ + Akkusativ · jemandem etwas schenken
+zeigen	+ Dativ + Akkusativ · jemandem etwas zeigen
+bringen	+ Dativ + Akkusativ · jemandem etwas bringen
+mitbringen	+ Dativ + Akkusativ · jemandem etwas mitbringen
+schicken	+ Dativ + Akkusativ · jemandem etwas schicken
+senden	+ Dativ + Akkusativ · jemandem etwas senden
+erklären	+ Dativ + Akkusativ · jemandem etwas erklären
+erzählen	+ Dativ + Akkusativ · jemandem etwas erzählen; von + Dat · von etwas erzählen
+sagen	+ Dativ + Akkusativ · jemandem etwas sagen
+schreiben	+ Dativ + Akkusativ · jemandem etwas schreiben; an + Akk · an jemanden schreiben
+leihen	+ Dativ + Akkusativ · jemandem etwas leihen
+borgen	+ Dativ + Akkusativ · jemandem etwas borgen
+empfehlen	+ Dativ + Akkusativ · jemandem etwas empfehlen
+anbieten	+ Dativ + Akkusativ · jemandem etwas anbieten
+wünschen	+ Dativ + Akkusativ · jemandem etwas wünschen
+versprechen	+ Dativ + Akkusativ · jemandem etwas versprechen
+verbieten	+ Dativ + Akkusativ · jemandem etwas verbieten
+erlauben	+ Dativ + Akkusativ · jemandem etwas erlauben
+beschreiben	+ Dativ + Akkusativ · jemandem etwas beschreiben
+mitteilen	+ Dativ + Akkusativ · jemandem etwas mitteilen
+zurückgeben	+ Dativ + Akkusativ · jemandem etwas zurückgeben
+schulden	+ Dativ + Akkusativ · jemandem etwas schulden
+stehlen	+ Dativ + Akkusativ · jemandem etwas stehlen
+wegnehmen	+ Dativ + Akkusativ · jemandem etwas wegnehmen
+verkaufen	+ Dativ + Akkusativ · jemandem etwas verkaufen
+kaufen	+ Akkusativ · etwas kaufen; + Dativ + Akkusativ · jemandem etwas kaufen
+reichen	+ Dativ + Akkusativ · jemandem etwas reichen; Das reicht mir.
+vorstellen	+ Dativ + Akkusativ · jemandem jemanden vorstellen; sich (Dat) etwas vorstellen
+beibringen	+ Dativ + Akkusativ · jemandem etwas beibringen
+zurückschicken	+ Dativ + Akkusativ · jemandem etwas zurückschicken
+weiterleiten	+ Akkusativ · etwas weiterleiten; an + Akk · an jemanden weiterleiten
+abgeben	+ Akkusativ · etwas abgeben; bei + Dat · bei jemandem abgeben
+öffnen	+ Akkusativ · etwas öffnen; + Dativ · jemandem die Tür öffnen
+schließen	+ Akkusativ · etwas schließen
+warten	auf + Akk · auf jemanden / etwas warten
+denken	an + Akk · an jemanden / etwas denken; über + Akk · über etwas denken
+nachdenken	über + Akk · über etwas nachdenken
+freuen	sich freuen auf + Akk · sich auf etwas freuen (gelecekteki şey); über + Akk · sich über etwas freuen (olmuş şey)
+interessieren	sich interessieren für + Akk · sich für etwas interessieren; + Akkusativ · Das interessiert mich.
+kümmern	sich kümmern um + Akk · sich um jemanden / etwas kümmern
+teilnehmen	an + Dat · an etwas teilnehmen
+erinnern	sich erinnern an + Akk · sich an etwas erinnern; + Akkusativ + an + Akk · jemanden an etwas erinnern
+sprechen	mit + Dat · mit jemandem sprechen; über + Akk · über etwas sprechen; + Akkusativ · Deutsch sprechen
+reden	mit + Dat · mit jemandem reden; über + Akk · über etwas reden
+fragen	+ Akkusativ · jemanden fragen; nach + Dat · nach etwas fragen
+bitten	+ Akkusativ + um + Akk · jemanden um etwas bitten
+bedanken	sich bedanken bei + Dat · bei jemandem; für + Akk · für etwas
+beschweren	sich beschweren über + Akk · über etwas; bei + Dat · bei jemandem
+bewerben	sich bewerben um + Akk · um eine Stelle; bei + Dat · bei einer Firma
+abhängen	von + Dat · von etwas abhängen
+träumen	von + Dat · von etwas träumen
+gewöhnen	sich gewöhnen an + Akk · sich an etwas gewöhnen
+achten	auf + Akk · auf etwas achten
+aufpassen	auf + Akk · auf jemanden / etwas aufpassen
+verlassen	+ Akkusativ · jemanden / etwas verlassen; sich verlassen auf + Akk · sich auf jemanden verlassen
+beschäftigen	sich beschäftigen mit + Dat · sich mit etwas beschäftigen
+entschuldigen	sich entschuldigen bei + Dat · bei jemandem; für + Akk · für etwas
+ärgern	sich ärgern über + Akk · sich über etwas ärgern; + Akkusativ · jemanden ärgern
+vorbereiten	sich vorbereiten auf + Akk · sich auf etwas vorbereiten; + Akkusativ · etwas vorbereiten
+anfangen	mit + Dat · mit etwas anfangen; + Akkusativ · etwas anfangen
+beginnen	mit + Dat · mit etwas beginnen; + Akkusativ · etwas beginnen
+aufhören	mit + Dat · mit etwas aufhören
+treffen	+ Akkusativ · jemanden treffen; sich treffen mit + Dat · sich mit jemandem treffen
+berichten	über + Akk · über etwas berichten; von + Dat · von etwas berichten; + Dativ · jemandem berichten
+diskutieren	über + Akk · über etwas diskutieren; mit + Dat · mit jemandem diskutieren
+entscheiden	sich entscheiden für + Akk · sich für etwas entscheiden; über + Akk · über etwas entscheiden
+verabschieden	sich verabschieden von + Dat · sich von jemandem verabschieden
+einladen	+ Akkusativ · jemanden einladen; zu + Dat · zu etwas einladen
+halten	+ Akkusativ · etwas halten; von + Dat · Was hältst du davon?; für + Akk · jemanden für etwas halten
+leiden	an + Dat · an einer Krankheit leiden; unter + Dat · unter etwas leiden
+suchen	+ Akkusativ · etwas suchen; nach + Dat · nach etwas suchen
+riechen	nach + Dat · nach etwas riechen; an + Dat · an etwas riechen
+sorgen	für + Akk · für jemanden sorgen; sich sorgen um + Akk · sich um jemanden sorgen
+verzichten	auf + Akk · auf etwas verzichten
+zweifeln	an + Dat · an etwas zweifeln
+wundern	sich wundern über + Akk · sich über etwas wundern
+hoffen	auf + Akk · auf etwas hoffen
+lachen	über + Akk · über etwas lachen
+telefonieren	mit + Dat · mit jemandem telefonieren
+unterhalten	sich unterhalten mit + Dat · mit jemandem; über + Akk · über etwas
+konzentrieren	sich konzentrieren auf + Akk · sich auf etwas konzentrieren
+bestehen	+ Akkusativ · eine Prüfung bestehen; aus + Dat · aus etwas bestehen; auf + Dat · auf etwas bestehen
+handeln	von + Dat · Das Buch handelt von ...; es handelt sich um + Akk
+schützen	+ Akkusativ + vor + Dat · jemanden vor etwas schützen
+fürchten	+ Akkusativ · etwas fürchten; sich fürchten vor + Dat · sich vor etwas fürchten
+warnen	+ Akkusativ + vor + Dat · jemanden vor etwas warnen
+informieren	+ Akkusativ + über + Akk · jemanden über etwas informieren
+verlieben	sich verlieben in + Akk · sich in jemanden verlieben
+kämpfen	für + Akk · für etwas; gegen + Akk · gegen etwas kämpfen
+erkundigen	sich erkundigen nach + Dat · sich nach etwas erkundigen; bei + Dat · bei jemandem
+melden	sich melden bei + Dat · sich bei jemandem melden
+haben	+ Akkusativ · etwas haben
+machen	+ Akkusativ · etwas machen
+tun	+ Akkusativ · etwas tun
+sehen	+ Akkusativ · etwas sehen
+ansehen	+ Akkusativ · etwas ansehen; sich (Dat) etwas ansehen
+anschauen	+ Akkusativ · etwas anschauen; sich (Dat) etwas anschauen
+essen	+ Akkusativ · etwas essen
+trinken	+ Akkusativ · etwas trinken
+lesen	+ Akkusativ · etwas lesen
+brauchen	+ Akkusativ · etwas brauchen
+finden	+ Akkusativ · etwas finden
+nehmen	+ Akkusativ · etwas nehmen
+besuchen	+ Akkusativ · jemanden besuchen
+bekommen	+ Akkusativ · etwas bekommen
+erhalten	+ Akkusativ · etwas erhalten
+kennen	+ Akkusativ · jemanden / etwas kennen
+kennenlernen	+ Akkusativ · jemanden kennenlernen
+wissen	+ Akkusativ · etwas wissen; Ich weiß, dass ...
+lieben	+ Akkusativ · jemanden lieben
+mögen	+ Akkusativ · jemanden / etwas mögen
+hören	+ Akkusativ · etwas hören
+lernen	+ Akkusativ · etwas lernen
+verstehen	+ Akkusativ · jemanden / etwas verstehen
+benutzen	+ Akkusativ · etwas benutzen
+verwenden	+ Akkusativ · etwas verwenden
+bestellen	+ Akkusativ · etwas bestellen
+aufmachen	+ Akkusativ · etwas aufmachen
+zumachen	+ Akkusativ · etwas zumachen
+anrufen	+ Akkusativ · jemanden anrufen
+verlieren	+ Akkusativ · etwas verlieren
+vergessen	+ Akkusativ · etwas vergessen
+holen	+ Akkusativ · etwas holen
+abholen	+ Akkusativ · jemanden / etwas abholen
+tragen	+ Akkusativ · etwas tragen
+waschen	+ Akkusativ · etwas waschen; sich (Dat) die Hände waschen
+putzen	+ Akkusativ · etwas putzen; sich (Dat) die Zähne putzen
+kochen	+ Akkusativ · etwas kochen
+backen	+ Akkusativ · etwas backen
+bauen	+ Akkusativ · etwas bauen
+bezahlen	+ Akkusativ · etwas bezahlen
+zahlen	+ Akkusativ · etwas zahlen; für + Akk · für etwas zahlen
+verdienen	+ Akkusativ · Geld verdienen
+erreichen	+ Akkusativ · jemanden / etwas erreichen
+beenden	+ Akkusativ · etwas beenden
+besitzen	+ Akkusativ · etwas besitzen
+buchen	+ Akkusativ · etwas buchen
+mieten	+ Akkusativ · etwas mieten
+reparieren	+ Akkusativ · etwas reparieren
+schneiden	+ Akkusativ · etwas schneiden
+vermissen	+ Akkusativ · jemanden vermissen
+wählen	+ Akkusativ · etwas wählen
+einschalten	+ Akkusativ · etwas einschalten
+ausschalten	+ Akkusativ · etwas ausschalten
+anmachen	+ Akkusativ · etwas anmachen
+ausmachen	+ Akkusativ · etwas ausmachen
+eröffnen	+ Akkusativ · etwas eröffnen
+aufschlagen	+ Akkusativ · ein Buch aufschlagen
+unterschreiben	+ Akkusativ · etwas unterschreiben
+ausfüllen	+ Akkusativ · ein Formular ausfüllen
+anziehen	+ Akkusativ · etwas anziehen; sich anziehen
+ausziehen	+ Akkusativ · etwas ausziehen; aus + Dat · aus der Wohnung ausziehen
+legen	+ Akkusativ · etwas (irgendwohin) legen
+stellen	+ Akkusativ · etwas (irgendwohin) stellen
+setzen	+ Akkusativ · jemanden setzen; sich setzen
+stecken	+ Akkusativ · etwas (in etwas) stecken
+packen	+ Akkusativ · etwas packen
+prüfen	+ Akkusativ · etwas prüfen
+überprüfen	+ Akkusativ · etwas überprüfen
+kontrollieren	+ Akkusativ · etwas kontrollieren
+erwarten	+ Akkusativ · jemanden / etwas erwarten
+erfahren	+ Akkusativ · etwas erfahren; von + Dat · von etwas erfahren
+lehren	+ Akkusativ · etwas lehren
+unterrichten	+ Akkusativ · jemanden / ein Fach unterrichten
+erkennen	+ Akkusativ · jemanden / etwas erkennen
+begreifen	+ Akkusativ · etwas begreifen
+mitnehmen	+ Akkusativ · jemanden / etwas mitnehmen
+werfen	+ Akkusativ · etwas werfen
+wegwerfen	+ Akkusativ · etwas wegwerfen
+versuchen	+ Akkusativ · etwas versuchen
+probieren	+ Akkusativ · etwas probieren
+anprobieren	+ Akkusativ · etwas anprobieren
+ändern	+ Akkusativ · etwas ändern
+wechseln	+ Akkusativ · etwas wechseln
+tauschen	+ Akkusativ · etwas tauschen; mit + Dat · mit jemandem tauschen
+spielen	+ Akkusativ · etwas spielen (Fußball, Klavier); mit + Dat · mit jemandem spielen
+füllen	+ Akkusativ · etwas füllen
+ziehen	+ Akkusativ · etwas ziehen
+anzünden	+ Akkusativ · etwas anzünden
+löschen	+ Akkusativ · etwas löschen
+brechen	+ Akkusativ · etwas brechen
+zerbrechen	+ Akkusativ · etwas zerbrechen
+spülen	+ Akkusativ · Geschirr spülen
+reinigen	+ Akkusativ · etwas reinigen
+nähen	+ Akkusativ · etwas nähen
+pflanzen	+ Akkusativ · etwas pflanzen
+betreten	+ Akkusativ · einen Raum betreten
+fühlen	+ Akkusativ · etwas fühlen; sich fühlen (+ Adjektiv)
+spüren	+ Akkusativ · etwas spüren
+gewinnen	+ Akkusativ · etwas gewinnen
+ausgeben	+ Akkusativ · Geld ausgeben; für + Akk · für etwas ausgeben
+verbringen	+ Akkusativ · Zeit verbringen
+transportieren	+ Akkusativ · etwas transportieren
+trennen	+ Akkusativ · etwas trennen; sich trennen von + Dat · sich von jemandem trennen
+reservieren	+ Akkusativ · etwas reservieren
+unterbrechen	+ Akkusativ · jemanden / etwas unterbrechen
+fotografieren	+ Akkusativ · jemanden / etwas fotografieren
+abheben	+ Akkusativ · Geld abheben
+fahren	+ Akkusativ · ein Auto fahren; nesne almadan · nach Berlin fahren
+singen	+ Akkusativ · ein Lied singen
+erleben	+ Akkusativ · etwas erleben
+verletzen	+ Akkusativ · jemanden verletzen; sich verletzen
+kränken	+ Akkusativ · jemanden kränken
+festhalten	+ Akkusativ · jemanden / etwas festhalten; sich festhalten an + Dat
+herausnehmen	+ Akkusativ · etwas herausnehmen
+abnehmen	+ Akkusativ · etwas abnehmen (Hut, Brille); nesne almadan · kilo vermek
+aufsetzen	+ Akkusativ · eine Brille aufsetzen
+herausfinden	+ Akkusativ · etwas herausfinden
+studieren	+ Akkusativ · ein Fach studieren
+gehen	nesne almaz · Ich gehe nach Hause.
+kommen	nesne almaz · Ich komme aus der Türkei.
+ankommen	nesne almaz · in Berlin ankommen
+schlafen	nesne almaz · Ich schlafe.
+arbeiten	nesne almaz · bei einer Firma arbeiten; an + Dat · an etwas arbeiten
+wohnen	nesne almaz · in Berlin wohnen
+leben	nesne almaz · in Berlin leben
+laufen	nesne almaz · Ich laufe.
+fliegen	nesne almaz · nach Istanbul fliegen
+sterben	nesne almaz; an + Dat · an einer Krankheit sterben
+weinen	nesne almaz · Sie weint.
+reisen	nesne almaz · nach Italien reisen
+schwimmen	nesne almaz · Ich schwimme.
+aufstehen	nesne almaz · früh aufstehen
+einsteigen	nesne almaz · in den Bus einsteigen
+aussteigen	nesne almaz · aus dem Bus aussteigen
+umsteigen	nesne almaz · in Köln umsteigen
+umziehen	nesne almaz · nach Berlin umziehen; sich umziehen
+sitzen	nesne almaz · auf dem Stuhl sitzen
+liegen	nesne almaz · im Bett liegen
+funktionieren	nesne almaz · Das funktioniert.
+dauern	nesne almaz · Das dauert lange.
+abfahren	nesne almaz · Der Zug fährt um 8 Uhr ab.
+abbiegen	nesne almaz · links abbiegen
+landen	nesne almaz · Das Flugzeug landet.
+klingeln	nesne almaz · Das Telefon klingelt.
+übernachten	nesne almaz · im Hotel übernachten
+enden	nesne almaz · Der Film endet um 22 Uhr.
+reiten	nesne almaz · Ich reite gern.
+ausgehen	nesne almaz · am Abend ausgehen

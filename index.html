@@ -52,6 +52,7 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
 .alts { border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 6px }
 .alts h2 { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 }
 .alt { font-size: .95rem } .alt .pos { color: var(--muted) }
+.verb { font-size: .9rem; color: var(--muted) } .verb b { color: var(--fg); font-weight: 600 }
 .msg { color: var(--muted) } .msg.err { color: var(--err) }
 .legend { font-size: .78rem; color: var(--muted); text-align: center }
 </style>
@@ -82,7 +83,7 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
     </div>
   </section>
   <p class="legend"><span class="art der">der</span> · <span class="art die">die</span> · <span class="art das">das</span></p>
-  <p class="legend" id="ver" style="font-size:.7rem;opacity:.6">Sürüm 7</p>
+  <p class="legend" id="ver" style="font-size:.7rem;opacity:.6">Sürüm 8</p>
 </main>
 
 <script>
@@ -92,7 +93,7 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
 
   // Ana ekrandan açılan sayfa telefon hafızasında eski haliyle kalabiliyor:
   // açılınca ve tekrar öne gelince sunucudaki sürüme bak, yeniyse sayfayı yenile.
-  var VERSION = "Sürüm 7";
+  var VERSION = "Sürüm 8";
   function checkUpdate() {
     fetch("index.html?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
       var m = t.match(/var VERSION = "([^"]+)"/);
@@ -133,8 +134,32 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
       if (i > 0) cogul.set(line.slice(0, i), line.slice(i + 1).trim());
     });
   }).catch(function () {});
+  // Fiiller: fiil.txt (çekimler, Wiktionary), fiil-hal.txt (hangi hal, elle), anlam.txt (Türkçe fiil → hangi Almanca fiil, elle)
+  function loadTab(url, map) {
+    return fetch(url).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
+      t.split("\n").forEach(function (line) {
+        if (line[0] === "#") return;
+        var i = line.indexOf("\t");
+        if (i > 0) map.set(line.slice(0, i), line.slice(i + 1).replace(/\r$/, ""));
+      });
+    }).catch(function () {});
+  }
+  var fiil = new Map(), fiilHal = new Map(), anlam = new Map();
+  var verbsReady = Promise.all([loadTab("fiil.txt", fiil), loadTab("fiil-hal.txt", fiilHal), loadTab("anlam.txt", anlam)]);
+  // Fiil bilgisi satırları: ["düzensiz · du fährst, er fährt · fuhr · ist gefahren", "+ Akkusativ · ein Auto fahren", ...]
+  function verbLines(v) {
+    v = String(v || "").trim().replace(/^sich\s+/, "");
+    var c = fiil.get(v), h = fiilHal.get(v), lines = [];
+    if (!c && !h) return null;
+    if (c) {
+      var f = c.split("\t");   // d|z, du, er, präteritum, yardımcı + partizip
+      lines.push((f[0] === "z" ? "düzensiz" : "düzenli") + " · du " + f[1] + ", er " + f[2] + " · " + f[3] + " · " + f[4]);
+    }
+    if (h) h.split("; ").forEach(function (x) { if (x.trim()) lines.push(x.trim()); });
+    return lines;
+  }
   function waitList() {   // en fazla 15 sn bekle
-    return Promise.race([Promise.all([listReady, pluralReady]), new Promise(function (ok) { setTimeout(ok, 15000); })]);
+    return Promise.race([Promise.all([listReady, pluralReady, verbsReady]), new Promise(function (ok) { setTimeout(ok, 15000); })]);
   }
   // İsmin çoğulu: "çoğul: die Häuser" (a = bulunan artikel, "der/das" olabilir); yoksa ""
   function pluralText(w, a) {
@@ -383,6 +408,24 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
 
     var md = document.createElement("div"); md.className = "main"; render(md, main); out.appendChild(md);
     if (plural) { var pd = document.createElement("div"); pd.className = "src"; render(pd, plural); out.appendChild(pd); }
+    var isVerbPos = function (p) { return p === "verb" || p === "fiil" || p === "Verb"; };
+    var verbOk = dict.length === 0 || dict.some(function (e) { return e && isVerbPos(e[0]); });
+    // Almancaya çevrilen fiil (öffnen) ya da Almanca yazılan fiil
+    var vword = "";
+    if (single && verbOk) {
+      if (t === "de" && /^(sich )?[a-zäöüß]+$/.test(main)) vword = main;
+      else if (s === "de") vword = text.replace(/[.,!?]+$/, "").toLowerCase();
+    }
+    var vl = vword ? verbLines(vword) : null;
+    if (vl) {
+      var vb = document.createElement("div"); vb.className = "verb";
+      vl.forEach(function (x, i) {
+        var d0 = document.createElement("div");
+        if (i === 0 && s === "de") { var bb = document.createElement("b"); bb.textContent = vword.replace(/^sich\s+/, "") + " · "; d0.appendChild(bb); }
+        var sp1 = document.createElement("span"); render(sp1, x); d0.appendChild(sp1); vb.appendChild(d0);
+      });
+      out.appendChild(vb);
+    }
 
     if (single && s === "de" && useArt) {
       var w = text.replace(/[.,!?]+$/, ""), a = art(w);
@@ -396,6 +439,18 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
     cp.addEventListener("click", function () { copyText(cp); });
     row.appendChild(cp); out.appendChild(row);
 
+    var an = single && s === "tr" ? anlam.get(text.replace(/[.,!?]+$/, "").toLocaleLowerCase("tr")) : null;
+    if (an) {
+      var ab = document.createElement("div"); ab.className = "alts";
+      var ah = document.createElement("h2"); ah.textContent = "Hangi anlamda?"; ab.appendChild(ah);
+      an.split(" | ").forEach(function (x) {
+        var k = x.indexOf(": "), d1 = document.createElement("div"); d1.className = "alt";
+        var b1 = document.createElement("b"); b1.textContent = k > 0 ? x.slice(0, k) : x; d1.appendChild(b1);
+        if (k > 0) { var p1 = document.createElement("span"); p1.className = "pos"; p1.textContent = " — " + x.slice(k + 2); d1.appendChild(p1); }
+        ab.appendChild(d1);
+      });
+      out.appendChild(ab);
+    }
     var rows = [];
     dict.forEach(function (e) {
       if (!e || !Array.isArray(e[1])) return;
