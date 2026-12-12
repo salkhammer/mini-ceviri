@@ -83,7 +83,7 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
     </div>
   </section>
   <p class="legend"><span class="art der">der</span> · <span class="art die">die</span> · <span class="art das">das</span></p>
-  <p class="legend" id="ver" style="font-size:.7rem;opacity:.6">Sürüm 9</p>
+  <p class="legend" id="ver" style="font-size:.7rem;opacity:.6">Sürüm 10</p>
 </main>
 
 <script>
@@ -93,7 +93,7 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
 
   // Ana ekrandan açılan sayfa telefon hafızasında eski haliyle kalabiliyor:
   // açılınca ve tekrar öne gelince sunucudaki sürüme bak, yeniyse sayfayı yenile.
-  var VERSION = "Sürüm 9";
+  var VERSION = "Sürüm 10";
   function checkUpdate() {
     fetch("index.html?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
       var m = t.match(/var VERSION = "([^"]+)"/);
@@ -145,7 +145,25 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
     }).catch(function () {});
   }
   var fiil = new Map(), fiilHal = new Map(), anlam = new Map();
-  var verbsReady = Promise.all([loadTab("fiil.txt", fiil), loadTab("fiil-hal.txt", fiilHal), loadTab("anlam.txt", anlam)]);
+  // Ters liste: Almanca fiil → [[türkçe fiil, ne için], ...]  ("umtauschen" → değiştirmek: mağazada ürünü değiştirmek)
+  var anlamDe = new Map();
+  var PREP = /^(um|an|auf|über|mit|für|von|zu|nach|vor|bei|in|aus)$/;
+  function buildAnlamDe() {
+    anlam.forEach(function (val, tr) {
+      val.split(" | ").forEach(function (x) {
+        var k = x.indexOf(": ");
+        if (k < 0) return;
+        x.slice(0, k).split(" / ").forEach(function (de) {
+          var w = de.replace(/\s*\(.*?\)/g, "").trim().replace(/^sich\s+/, "").split(/\s+/);
+          if (w.length > 2 || (w.length === 2 && !PREP.test(w[1])) || !/^[a-zäöüß]+$/.test(w[0])) return;   // "zur Schule gehen" gibi ifadeler atlanır
+          var list = anlamDe.get(w[0]) || [];
+          list.push([tr, x.slice(k + 2)]);
+          anlamDe.set(w[0], list);
+        });
+      });
+    });
+  }
+  var verbsReady = Promise.all([loadTab("fiil.txt", fiil), loadTab("fiil-hal.txt", fiilHal), loadTab("anlam.txt", anlam)]).then(buildAnlamDe);
   // Fiil bilgisi satırları: ["düzensiz · du fährst, er fährt · fuhr · ist gefahren", "+ Akkusativ · ein Auto fahren", ...]
   function verbLines(v) {
     v = String(v || "").trim().replace(/^sich\s+/, "");
@@ -450,6 +468,19 @@ textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
         ab.appendChild(d1);
       });
       out.appendChild(ab);
+    }
+    // Almanca fiil yazıldıysa: hangi Türkçe anlamda kullanılır
+    var ad = single && s === "de" ? anlamDe.get(text.replace(/[.,!?]+$/, "").toLowerCase().replace(/^sich\s+/, "")) : null;
+    if (ad) {
+      var adb = document.createElement("div"); adb.className = "alts";
+      var adh = document.createElement("h2"); adh.textContent = "Hangi anlamda?"; adb.appendChild(adh);
+      ad.forEach(function (pr) {
+        var d2 = document.createElement("div"); d2.className = "alt";
+        var b2 = document.createElement("b"); b2.textContent = pr[0]; d2.appendChild(b2);
+        var p2 = document.createElement("span"); p2.className = "pos"; p2.textContent = " — " + pr[1]; d2.appendChild(p2);
+        adb.appendChild(d2);
+      });
+      out.appendChild(adb);
     }
     var rows = [];
     dict.forEach(function (e) {
